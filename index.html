@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>كوكتيل الشام - كارت </title>
+  <title>كوكتيل الشام - كارت الولاء</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./imges/logo.png?v=1" />
   <link rel="icon" type="image/png" sizes="192x192" href="./imges/logo.png?v=1" />
   <link rel="shortcut icon" type="image/png" href="./imges/logo.png?v=1" />
@@ -91,21 +91,11 @@
         </div>
 
         <div class="branches-box">
-          <div class="branch-item">
-            <div class="branch-title">📍 الفرع الأول — المركزية</div>
-            <div class="branch-desc">المركزية - أمام البنك الأهلي - بجوار حرب</div>
-            <div class="branch-actions">
-              <button type="button" class="whatsapp small-btn" onclick="contactBranchWhatsApp(1)">
-                💬 واتساب الفرع الأول (01035415910)
-              </button>
-            </div>
-          </div>
-
-          <div class="branch-item">
-            <div class="branch-title">📍 الفرع الثاني — سافانا دمياط الجديدة</div>
+            <div class="branch-item">
+            <div class="branch-title">📍 الفرع الأول — سافانا دمياط الجديدة</div>
             <div class="branch-desc">سافانا - دمياط الجديدة</div>
             <div class="branch-actions">
-              <button type="button" class="whatsapp small-btn" onclick="contactBranchWhatsApp(2)">
+              <button type="button" class="whatsapp small-btn" onclick="contactBranchWhatsApp(1)">
                 💬 واتساب فرع سافانا (01094563667)
               </button>
               <a
@@ -118,6 +108,26 @@
               </a>
             </div>
           </div>
+
+          <div class="branch-item">
+            <div class="branch-title">📍 الفرع الثاني — المركزية</div>
+            <div class="branch-desc">المركزية - أمام البنك الأهلي - بجوار حرب</div>
+            <div class="branch-actions">
+              <button type="button" class="whatsapp small-btn" onclick="contactBranchWhatsApp(2)">
+                💬 واتساب الفرع الثاني (01035415910)
+              </button>
+               <a
+                href="https://maps.app.goo.gl/kbXogUm9GXkYp38CA?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-btn"
+              >
+                🗺️ موقع الفرع على الخريطة
+              </a>
+            </div>
+          </div>
+
+        
         </div>
 
         <div class="customer-meta">
@@ -144,23 +154,25 @@
 
       <div class="box" id="lookup">
         <h2>استخراج / عرض كارت عميل</h2>
-        <input type="text" id="lookupName" placeholder="اسم العميل (اختياري لطباعته على الكارت)" />
+        <input type="text" id="lookupName" placeholder="اسم العميل (مثال: محمود)" />
         <input type="tel" id="lookupPhone" placeholder="اكتب رقم هاتفك لاستخراج الكارت" />
         <button type="button" onclick="loadCustomer()">عرض واستخراج صورة الكارت</button>
-        <p class="muted">اكتب رقم موبايلك لعرض أختامك واستخراج صورة كارت الزيارات الخاص بك فوراً.</p>
+        <p class="muted">اكتب اسمك أو رقم موبايلك لعرض أختامك المسجلة من الكاشير واستخراج صورة الكارت فوراً.</p>
       </div>
 
+      <!-- زر الكاشير باسم مختصر -->
       <button type="button" class="pin-toggle" id="toggleCashierBtn" onclick="promptCashierLogin()">
-        🔒 دخول الكاشير
+        كاشير
       </button>
 
+      <!-- لوحة الكاشير والتقرير ومسح التسجيلات -->
       <div class="box hidden" id="cashierPanel">
         <div class="cashier-top">
           <h2>لوحة الكاشير</h2>
           <button type="button" onclick="logoutCashier()" class="lock-btn">قفل اللوحة</button>
         </div>
-        <input type="tel" id="cashierPhone" placeholder="رقم هاتف العميل (مثال: 010xxxxxxxx)" />
-        <input type="text" id="cashierName" placeholder="اسم العميل (اختياري)" />
+        <input type="tel" id="cashierPhone" placeholder="رقم هاتف العميل (مثال: 015xxxxxxxx)" />
+        <input type="text" id="cashierName" placeholder="اسم العميل (مثال: محمود)" />
         <div class="row">
           <button type="button" onclick="addStamp()">+ إضافة زيارة</button>
           <button type="button" class="orange" onclick="redeemFree()">صرف الـ 5 مجاناً</button>
@@ -169,7 +181,59 @@
         <button type="button" class="whatsapp" id="waBtn" onclick="openWhatsApp()">
           💬 إرسال رسالة للعميل على واتساب
         </button>
-        <div class="muted" id="cashierMsg">جاهز لتسجيل الزيارات (النظام: 4 زيارات + الـ 5 مجاناً).</div>
+        <div class="muted" id="cashierMsg">جاهز لتسجيل الزيارات وحفظها (النظام: 4 زيارات + الـ 5 مجاناً).</div>
+
+        <!-- خانة مسح التسجيلات -->
+        <div class="delete-records-box" id="deleteRecordsBox">
+          <h3>🗑️ مسح التسجيلات والعملاء</h3>
+          <select id="deleteCustomerSelect" class="delete-select">
+            <option value="">اختر عميلاً من القائمة أو اكتب رقمه فوق</option>
+          </select>
+          <div class="row">
+            <button type="button" class="danger-btn" onclick="deleteSelectedOrTypedCustomer()">
+              مسح العميل المحدد
+            </button>
+            <button type="button" class="danger-outline-btn" onclick="deleteAllCustomersRecords()">
+              مسح كل التسجيلات
+            </button>
+          </div>
+          <p class="muted">يفضّل استخراج تقرير PDF أولاً قبل مسح كل التسجيلات.</p>
+        </div>
+
+        <!-- تقرير الكاشير المدمج -->
+        <div class="report-box" id="cashierReportBox">
+          <div class="report-header">
+            <h3>📊 تقرير العملاء والزيارات</h3>
+            <div class="report-actions">
+              <button type="button" class="report-mini-btn" onclick="refreshCashierReport()">تحديث</button>
+              <button type="button" class="report-mini-btn orange-mini" onclick="exportCashierReportPDF()">تصدير PDF</button>
+            </div>
+          </div>
+
+          <div class="report-summary" id="reportSummary">
+            <div class="summary-chip">إجمالي العملاء: <strong id="repTotalCustomers">0</strong></div>
+            <div class="summary-chip">وصلوا للـ 5 مجاناً: <strong id="repFifthReady">0</strong></div>
+            <div class="summary-chip">صرفوا كارت مجاني: <strong id="repRedeemed">0</strong></div>
+          </div>
+
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الرقم</th>
+                  <th>الزيارات</th>
+                  <th>حالة الـ 5 المجاني</th>
+                </tr>
+              </thead>
+              <tbody id="cashierReportBody">
+                <tr>
+                  <td colspan="4" class="report-empty">لا توجد بيانات بعد</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </main>
