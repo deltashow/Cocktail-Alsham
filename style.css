@@ -6,7 +6,7 @@
   --brown: #4e342e;
   --cream: #fffaf2;
   --white: #ffffff;
-  --surface-soft: rgba(255, 255, 255, 0.94);
+  --surface-soft: rgba(255, 255, 255, 0.95);
   --text-dark: #1f2421;
   --text-muted: #5c6660;
   --border-light: #e5e7eb;
@@ -636,6 +636,7 @@ img {
 }
 
 input,
+select,
 button {
   width: 100%;
   padding: 11px 12px;
@@ -645,7 +646,8 @@ button {
   margin-bottom: 10px;
 }
 
-input {
+input,
+select {
   background: var(--white);
   color: #222;
   border: 1px solid #d1d5db;
@@ -719,6 +721,169 @@ button.pin-toggle {
   margin-bottom: 0;
 }
 
+/* خانة مسح التسجيلات */
+.delete-records-box {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff8f6;
+  border: 1px solid #f3c6be;
+}
+
+.delete-records-box h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #b71c1c;
+}
+
+.delete-select {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.danger-btn {
+  background: #c62828;
+  color: var(--white);
+  font-size: 12.5px;
+  padding: 9px 10px;
+}
+
+.danger-outline-btn {
+  background: var(--white);
+  color: #b71c1c;
+  border: 1.5px solid #c62828;
+  font-size: 12.5px;
+  padding: 9px 10px;
+}
+
+/* تقرير الكاشير */
+.report-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed rgba(212, 175, 55, 0.75);
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.report-header h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--green);
+}
+
+.report-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.report-mini-btn {
+  width: auto;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--white);
+}
+
+.report-mini-btn.orange-mini {
+  background: var(--orange);
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.summary-chip {
+  background: var(--cream);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-size: 11.5px;
+  color: var(--brown);
+  text-align: center;
+}
+
+.summary-chip strong {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.report-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: right;
+}
+
+.report-table th,
+.report-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #eceff1;
+  white-space: nowrap;
+}
+
+.report-table th {
+  background: #f4f6f4;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.report-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 14px 8px !important;
+}
+
+.tag-free-ready {
+  display: inline-block;
+  background: #fff3e0;
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.tag-redeemed {
+  display: inline-block;
+  background: #e8f5e9;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.tag-progress {
+  display: inline-block;
+  background: #f3f4f6;
+  color: var(--brown);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
 .hidden {
   display: none !important;
 }
@@ -773,5 +938,9 @@ button.pin-toggle {
   .stamp {
     height: 48px;
     font-size: 12px;
+  }
+
+  .report-summary {
+    grid-template-columns: 1fr;
   }
 }
